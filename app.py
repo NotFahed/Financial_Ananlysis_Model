@@ -5,7 +5,7 @@ import sqlite3
 import hashlib
 from datetime import datetime, date
 
-# --- 1. Page Configuration (Updated to ClearSpend AI) ---
+# --- 1. Page Configuration ---
 st.set_page_config(
     page_title="ClearSpend AI", 
     page_icon="ClearSpend Logo.png", 
@@ -16,11 +16,9 @@ st.set_page_config(
 # --- 2. Advanced Sky Blue & Eye-Catching CSS ---
 st.markdown("""
     <style>
-    /* Hide footer and adjust header */
     [data-testid="stHeader"] {background: transparent !important;}
     footer {visibility: hidden;}
     
-    /* Beautiful Sky Blue Animated Gradient Background */
     .stApp {
         background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
         background-size: 200% 200%;
@@ -28,7 +26,6 @@ st.markdown("""
         background-attachment: fixed;
     }
     
-    /* EYE CATCHING ELEMENTS: Animated Floating Glass Orbs */
     .stApp::before, .stApp::after {
         content: '';
         position: fixed;
@@ -59,7 +56,6 @@ st.markdown("""
         100% { transform: translate(50px, -50px) scale(1.1); }
     }
 
-    /* Keep UI elements above background */
     .stMainBlockContainer, .block-container {
         position: relative !important;
         z-index: 10 !important;
@@ -67,67 +63,14 @@ st.markdown("""
         background: transparent !important;
     }
 
-    /* Standard Dark Text for overall app */
-    h1, h2, h3, p, span, label, div[data-testid="stMarkdownContainer"] > p {
+    /* Fixed Global Text Colors - Explicitly allowing custom divs to keep their colors */
+    div[data-testid="stMarkdownContainer"] p, label {
         color: #0f172a; 
     }
-
-    /* ==========================================================
-       BULLETPROOF BALANCE CARD CSS (Forces White Text)
-       ========================================================== */
-    .safe-balance-card {
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
-        padding: 35px !important;
-        border-radius: 20px !important;
-        text-align: center !important;
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
-        border: 1px solid rgba(255,255,255,0.1) !important;
-        margin-bottom: 25px !important;
-    }
-    .safe-balance-card h3 {
-        color: #38bdf8 !important; /* Bright Cyan */
-        margin-bottom: 5px !important;
-        font-weight: 600 !important;
-        text-transform: uppercase !important;
-        font-size: 1.1rem !important;
-        letter-spacing: 1px !important;
-    }
-    .safe-balance-card h1 {
-        color: #ffffff !important; /* Pure White */
-        font-size: 4rem !important;
-        margin: 0 !important;
-        font-weight: 900 !important;
-        text-shadow: 0 2px 10px rgba(0,0,0,0.3) !important;
+    h1, h2, h3 {
+        color: #0f172a !important; 
     }
 
-    /* Danger Card (Overbudget) */
-    .danger-balance-card {
-        background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%) !important;
-        padding: 35px !important;
-        border-radius: 20px !important;
-        text-align: center !important;
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
-        border: 1px solid rgba(255,255,255,0.1) !important;
-        margin-bottom: 25px !important;
-    }
-    .danger-balance-card h3 {
-        color: #fca5a5 !important; /* Light Red/Pink */
-        margin-bottom: 5px !important;
-        font-weight: 600 !important;
-        text-transform: uppercase !important;
-        font-size: 1.1rem !important;
-        letter-spacing: 1px !important;
-    }
-    .danger-balance-card h1 {
-        color: #ffffff !important; /* Pure White */
-        font-size: 4rem !important;
-        margin: 0 !important;
-        font-weight: 900 !important;
-        text-shadow: 0 2px 10px rgba(0,0,0,0.3) !important;
-    }
-    /* ========================================================== */
-
-    /* THE LOGIN BOX & REGULAR CARDS: White Glass look */
     .stForm, .card-container {
         background: rgba(255, 255, 255, 0.85) !important; 
         backdrop-filter: blur(15px);
@@ -137,7 +80,6 @@ st.markdown("""
         box-shadow: 0 15px 35px rgba(2, 132, 199, 0.15) !important;
     }
 
-    /* Clean Metric Cards for Dashboard */
     div[data-testid="metric-container"] {
         background: rgba(255, 255, 255, 0.95) !important;
         border: 1px solid #bae6fd !important;
@@ -154,7 +96,6 @@ st.markdown("""
         font-weight: 800;
     }
 
-    /* Modern Blue Gradient Buttons */
     div.stButton > button {
         background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 100%); 
         border: none;
@@ -173,7 +114,6 @@ st.markdown("""
         box-shadow: 0 8px 25px rgba(2, 132, 199, 0.5);
     }
 
-    /* Input Fields */
     .stTextInput input, .stNumberInput input, .stSelectbox > div > div {
         background-color: #ffffff !important;
         color: #0f172a !important;
@@ -181,7 +121,6 @@ st.markdown("""
         border-radius: 8px;
     }
     
-    /* Sidebar Layout */
     [data-testid="stSidebar"] {
         background-color: rgba(255, 255, 255, 0.7) !important;
         backdrop-filter: blur(15px);
@@ -284,13 +223,13 @@ if not st.session_state.authenticated:
     
     with col_left:
         st.image("ClearSpend Logo.png", width=350)
-        st.markdown("<h1 style='font-size: 3rem; margin-bottom: 0; color: #0f172a;'>Financial Clarity.</h1>", unsafe_allow_html=True)
-        st.markdown("<h3 style='color: #0284c7; margin-top: 0;'>Simplified.</h3>", unsafe_allow_html=True)
+        st.markdown("<h1 style='font-size: 3rem; margin-bottom: 0; color: #0f172a !important;'>Financial Clarity.</h1>", unsafe_allow_html=True)
+        st.markdown("<h3 style='color: #0284c7 !important; margin-top: 0;'>Simplified.</h3>", unsafe_allow_html=True)
         st.markdown("<p style='font-size: 1.1rem; color: #334155;'>ClearSpend AI helps you track your daily expenditures, analyze your spending volatility, and manage your budget with absolute precision.</p>", unsafe_allow_html=True)
         
     with col_right:
         with st.container():
-            st.markdown("<h3 style='text-align: center; color: #0f172a;'>Portal Access</h3>", unsafe_allow_html=True)
+            st.markdown("<h3 style='text-align: center; color: #0f172a !important;'>Portal Access</h3>", unsafe_allow_html=True)
             tab1, tab2 = st.tabs(["🔑 Log In", "📝 Register"])
             
             with tab1:
@@ -341,7 +280,7 @@ if not st.session_state.authenticated:
 df = load_data(st.session_state.user_id)
 
 st.sidebar.image("ClearSpend Logo.png", width=180)
-st.sidebar.markdown(f"<h3 style='color: #0284c7;'>Hello, {st.session_state.username} 👋</h3>", unsafe_allow_html=True)
+st.sidebar.markdown(f"<h3 style='color: #0284c7 !important;'>Hello, {st.session_state.username} 👋</h3>", unsafe_allow_html=True)
 st.sidebar.markdown("---")
 page = st.sidebar.radio("Navigation Menu", ["📊 Dashboard Area", "➕ Add Transaction", "📜 Master Ledger"])
 st.sidebar.markdown("---")
@@ -367,23 +306,23 @@ if page == "📊 Dashboard Area":
     monthly_spend = df[df['Date'] >= this_month]['Amount'].sum() if not df.empty else 0
     remaining_balance = budget_limit - monthly_spend
     
-    # 1. BULLETPROOF BALANCE CARDS (Using CSS Classes)
+    # 1. FOOLPROOF BALANCE CARDS (Using standard <div> instead of headings to bypass Streamlit styles completely)
     if remaining_balance >= 0:
         st.markdown(f"""
-            <div class='safe-balance-card'>
-                <h3>Available Balance This Month</h3>
-                <h1>Rs. {remaining_balance:,.2f}</h1>
+            <div style='background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 35px; border-radius: 20px; text-align: center; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 25px;'>
+                <div style='color: #ffffff; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 1px;'>Available Balance This Month</div>
+                <div style='color: #ffffff; font-size: 4rem; margin: 0; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.3);'>Rs. {remaining_balance:,.2f}</div>
             </div>
         """, unsafe_allow_html=True)
     else:
          st.markdown(f"""
-            <div class='danger-balance-card'>
-                <h3>Overbudget Warning!</h3>
-                <h1>Rs. {abs(remaining_balance):,.2f} (Over)</h1>
+            <div style='background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%); padding: 35px; border-radius: 20px; text-align: center; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 25px;'>
+                <div style='color: #ffffff; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 1px;'>Overbudget Warning!</div>
+                <div style='color: #ffffff; font-size: 4rem; margin: 0; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.3);'>Rs. {abs(remaining_balance):,.2f} (Over)</div>
             </div>
         """, unsafe_allow_html=True)
     
-    st.markdown("<h3 style='color: #0f172a;'>📈 Quick Statistics</h3>", unsafe_allow_html=True)
+    st.markdown("<h3 style='color: #0f172a !important;'>📈 Quick Statistics</h3>", unsafe_allow_html=True)
     
     if df.empty:
         st.info("No data yet. Head to 'Add Transaction' to get started.")
@@ -403,7 +342,7 @@ if page == "📊 Dashboard Area":
             
         st.markdown("<br>", unsafe_allow_html=True)
         
-        st.markdown("<h3 style='color: #0f172a;'>📉 Financial Breakdown</h3>", unsafe_allow_html=True)
+        st.markdown("<h3 style='color: #0f172a !important;'>📉 Financial Breakdown</h3>", unsafe_allow_html=True)
         chart_col1, chart_col2 = st.columns([1.2, 1])
         
         with chart_col1:
@@ -432,7 +371,7 @@ if page == "📊 Dashboard Area":
             st.write(f"Used {budget_percentage*100:.1f}% of Rs. {budget_limit:,.2f}")
 
 elif page == "➕ Add Transaction":
-    st.markdown("<h1 style='color: #0f172a;'>Log New Expenditure</h1>", unsafe_allow_html=True)
+    st.markdown("<h1 style='color: #0f172a !important;'>Log New Expenditure</h1>", unsafe_allow_html=True)
     
     _, col, _ = st.columns([1, 2, 1])
     with col:
@@ -452,7 +391,7 @@ elif page == "➕ Add Transaction":
                     st.error("Amount must be greater than zero.")
 
 elif page == "📜 Master Ledger":
-    st.markdown("<h1 style='color: #0f172a;'>Complete Financial Ledger</h1>", unsafe_allow_html=True)
+    st.markdown("<h1 style='color: #0f172a !important;'>Complete Financial Ledger</h1>", unsafe_allow_html=True)
     
     if df.empty:
         st.info("Your ledger is empty.")
@@ -476,7 +415,7 @@ elif page == "📜 Master Ledger":
         st.dataframe(filtered_df[['id', 'Date', 'Category', 'Amount', 'Description']].sort_values(by="Date", ascending=False).style.format({'Amount': '{:,.2f}'}), use_container_width=True, hide_index=True)
         
         st.divider()
-        st.markdown("<h3 style='color: #0f172a;'>Edit or Delete Records</h3>", unsafe_allow_html=True)
+        st.markdown("<h3 style='color: #0f172a !important;'>Edit or Delete Records</h3>", unsafe_allow_html=True)
         
         if not filtered_df.empty:
             selected_id = st.selectbox("Select ID to modify:", options=filtered_df['id'].tolist(), 
