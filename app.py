@@ -313,18 +313,18 @@ if page == "📊 Dashboard Area":
     monthly_spend = df[df['Date'] >= this_month]['Amount'].sum() if not df.empty else 0
     remaining_balance = budget_limit - monthly_spend
     
-    # 1. FIXED HIGH CONTRAST REMAINING BALANCE CARD (Using inline styling to prevent overrides)
+    # 1. FIXED HIGH CONTRAST REMAINING BALANCE CARD (ALL TEXT IS PURE WHITE NOW)
     if remaining_balance >= 0:
         st.markdown(f"""
             <div style='background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 35px; border-radius: 20px; text-align: center; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 25px;'>
-                <h3 style='color: #38bdf8 !important; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 1px;'>Available Balance This Month</h3>
+                <h3 style='color: #ffffff !important; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 1px;'>Available Balance This Month</h3>
                 <h1 style='color: #ffffff !important; font-size: 4rem !important; margin: 0; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.3);'>Rs. {remaining_balance:,.2f}</h1>
             </div>
         """, unsafe_allow_html=True)
     else:
          st.markdown(f"""
             <div style='background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%); padding: 35px; border-radius: 20px; text-align: center; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 25px;'>
-                <h3 style='color: #fca5a5 !important; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 1px;'>Overbudget Warning!</h3>
+                <h3 style='color: #ffffff !important; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 1px;'>Overbudget Warning!</h3>
                 <h1 style='color: #ffffff !important; font-size: 4rem !important; margin: 0; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.3);'>Rs. {abs(remaining_balance):,.2f} (Over)</h1>
             </div>
         """, unsafe_allow_html=True)
