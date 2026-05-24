@@ -67,10 +67,65 @@ st.markdown("""
         background: transparent !important;
     }
 
-    /* Avoid overriding custom colored elements by limiting this rule */
-    p, span, label, div[data-testid="stMarkdownContainer"] > p {
+    /* Standard Dark Text for overall app */
+    h1, h2, h3, p, span, label, div[data-testid="stMarkdownContainer"] > p {
         color: #0f172a; 
     }
+
+    /* ==========================================================
+       BULLETPROOF BALANCE CARD CSS (Forces White Text)
+       ========================================================== */
+    .safe-balance-card {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+        padding: 35px !important;
+        border-radius: 20px !important;
+        text-align: center !important;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+        border: 1px solid rgba(255,255,255,0.1) !important;
+        margin-bottom: 25px !important;
+    }
+    .safe-balance-card h3 {
+        color: #38bdf8 !important; /* Bright Cyan */
+        margin-bottom: 5px !important;
+        font-weight: 600 !important;
+        text-transform: uppercase !important;
+        font-size: 1.1rem !important;
+        letter-spacing: 1px !important;
+    }
+    .safe-balance-card h1 {
+        color: #ffffff !important; /* Pure White */
+        font-size: 4rem !important;
+        margin: 0 !important;
+        font-weight: 900 !important;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.3) !important;
+    }
+
+    /* Danger Card (Overbudget) */
+    .danger-balance-card {
+        background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%) !important;
+        padding: 35px !important;
+        border-radius: 20px !important;
+        text-align: center !important;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+        border: 1px solid rgba(255,255,255,0.1) !important;
+        margin-bottom: 25px !important;
+    }
+    .danger-balance-card h3 {
+        color: #fca5a5 !important; /* Light Red/Pink */
+        margin-bottom: 5px !important;
+        font-weight: 600 !important;
+        text-transform: uppercase !important;
+        font-size: 1.1rem !important;
+        letter-spacing: 1px !important;
+    }
+    .danger-balance-card h1 {
+        color: #ffffff !important; /* Pure White */
+        font-size: 4rem !important;
+        margin: 0 !important;
+        font-weight: 900 !important;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.3) !important;
+    }
+    /* ========================================================== */
 
     /* THE LOGIN BOX & REGULAR CARDS: White Glass look */
     .stForm, .card-container {
@@ -90,7 +145,6 @@ st.markdown("""
         border-radius: 12px;
         box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
     }
-    
     div[data-testid="metric-container"] label {
         color: #475569 !important; 
         font-weight: 600;
@@ -218,7 +272,7 @@ def delete_data(record_id, user_id):
     conn.commit()
     conn.close()
 
-# --- 4. Login System (SPLIT LAYOUT WITH NORMAL FOOTER) ---
+# --- 4. Login System ---
 if "authenticated" not in st.session_state:
     st.session_state.authenticated = False
     st.session_state.user_id = None
@@ -271,7 +325,7 @@ if not st.session_state.authenticated:
                         else:
                             st.error("Username already exists. Try another.")
                             
-    # NORMAL FOOTER (Not Fixed, stays at the bottom of the content)
+    # FOOTER
     st.markdown("<br><br><br><br>", unsafe_allow_html=True)
     st.markdown("""
         <div style='text-align: center; width: 100%;'>
@@ -313,19 +367,19 @@ if page == "📊 Dashboard Area":
     monthly_spend = df[df['Date'] >= this_month]['Amount'].sum() if not df.empty else 0
     remaining_balance = budget_limit - monthly_spend
     
-    # 1. FIXED HIGH CONTRAST REMAINING BALANCE CARD (ALL TEXT IS PURE WHITE NOW)
+    # 1. BULLETPROOF BALANCE CARDS (Using CSS Classes)
     if remaining_balance >= 0:
         st.markdown(f"""
-            <div style='background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 35px; border-radius: 20px; text-align: center; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 25px;'>
-                <h3 style='color: #ffffff !important; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 1px;'>Available Balance This Month</h3>
-                <h1 style='color: #ffffff !important; font-size: 4rem !important; margin: 0; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.3);'>Rs. {remaining_balance:,.2f}</h1>
+            <div class='safe-balance-card'>
+                <h3>Available Balance This Month</h3>
+                <h1>Rs. {remaining_balance:,.2f}</h1>
             </div>
         """, unsafe_allow_html=True)
     else:
          st.markdown(f"""
-            <div style='background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%); padding: 35px; border-radius: 20px; text-align: center; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 25px;'>
-                <h3 style='color: #ffffff !important; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 1px;'>Overbudget Warning!</h3>
-                <h1 style='color: #ffffff !important; font-size: 4rem !important; margin: 0; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.3);'>Rs. {abs(remaining_balance):,.2f} (Over)</h1>
+            <div class='danger-balance-card'>
+                <h3>Overbudget Warning!</h3>
+                <h1>Rs. {abs(remaining_balance):,.2f} (Over)</h1>
             </div>
         """, unsafe_allow_html=True)
     
