@@ -6,30 +6,27 @@ import hashlib
 from datetime import datetime, date
 
 # --- 1. Page Configuration ---
-st.set_page_config(page_title="ClearSpend AI", page_icon="💳", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(
+    page_title="ClearSpend - Financial Analytics", 
+    page_icon="ClearSpend Logo.png", 
+    layout="wide", 
+    initial_sidebar_state="expanded"
+)
 
-# --- 2. Light Theme Animated CSS ---
+# --- 2. Dark Glassmorphism CSS (Matched to ClearSpend Logo) ---
 st.markdown("""
     <style>
-    /* Hide footer, but make header transparent so the sidebar button still works */
-[data-testid="stHeader"] {background: transparent !important;}
-footer {visibility: hidden;}
+    /* Hide footer and adjust header */
+    [data-testid="stHeader"] {background: transparent !important;}
     footer {visibility: hidden;}
     
-    /* 1. Soft Light Animated Gradient Background */
+    /* 1. Dark Modern Gradient Background (Navy to Deep Blue) */
     .stApp {
-        background: linear-gradient(-45deg, #f5f7fa, #c3cfe2, #e0c3fc, #8ec5fc);
-        background-size: 400% 400%;
-        animation: gradientBG 15s ease infinite;
-    }
-    
-    @keyframes gradientBG {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
+        background: linear-gradient(135deg, #0a1128 0%, #162238 50%, #082d5a 100%);
+        background-attachment: fixed;
     }
 
-    /* 2. THE CRITICAL FIX: Keep UI above the animation */
+    /* Keep UI above background */
     .stMainBlockContainer, .block-container {
         position: relative !important;
         z-index: 10 !important;
@@ -37,53 +34,50 @@ footer {visibility: hidden;}
         background: transparent !important;
     }
 
-    /* Force Dark Text for Light Theme */
-    h1, h2, h3, p, span, label, .stMarkdown {
-        color: #1e293b !important;
+    /* Force Light Text for Dark Theme */
+    h1, h2, h3, p, span, label, .stMarkdown, div[data-testid="stMetricValue"] {
+        color: #e2e8f0 !important; 
     }
 
-    /* 3. Modern Glassmorphism Forms (Login Box) */
+    /* 2. THE GLASSMORPHISM LOGIN BOX (Like your image) */
     .stForm {
-        background: rgba(255, 255, 255, 0.6) !important;
-        backdrop-filter: blur(20px) saturate(160%);
-        -webkit-backdrop-filter: blur(20px) saturate(160%);
-        border: 1px solid rgba(255, 255, 255, 0.8) !important;
-        border-radius: 24px !important;
-        padding: 30px !important;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08) !important;
+        background: rgba(255, 255, 255, 0.05) !important; /* Highly transparent */
+        backdrop-filter: blur(16px) saturate(120%);
+        -webkit-backdrop-filter: blur(16px) saturate(120%);
+        border: 1px solid rgba(0, 168, 255, 0.3) !important; /* Light blue glowing edge */
+        border-radius: 20px !important;
+        padding: 40px !important;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 0 0 20px rgba(0, 168, 255, 0.1) !important;
     }
 
-    /* Clean rounded metric cards */
+    /* Clean rounded metric cards for dashboard */
     div[data-testid="metric-container"] {
-        background: rgba(255, 255, 255, 0.7) !important;
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        border: 1px solid rgba(255, 255, 255, 0.9) !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(0, 168, 255, 0.2) !important;
         padding: 20px;
         border-radius: 16px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     }
     
-    /* Make metric text pop */
     div[data-testid="metric-container"] label {
-        color: #64748b !important;
-        font-weight: 600;
+        color: #94a3b8 !important; 
     }
     div[data-testid="metric-container"] div[data-testid="stMetricValue"] {
-        color: #4f46e5 !important; /* Indigo accent */
-        font-weight: 800;
+        color: #00a8ff !important; /* Logo vibrant blue */
     }
 
-    /* Modern Gradient Buttons */
+    /* 3. Modern Blue Gradient Buttons (Logo colors) */
     div.stButton > button {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(90deg, #0055ff 0%, #00a8ff 100%); /* Deep blue to Light blue */
         border: none;
         color: #ffffff !important;
-        border-radius: 12px;
+        border-radius: 8px;
         font-weight: 600;
-        letter-spacing: 0.5px;
+        letter-spacing: 1px;
         padding: 10px 20px;
-        box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+        box-shadow: 0 4px 15px rgba(0, 168, 255, 0.4);
         transition: all 0.3s ease-in-out;
     }
     div.stButton > button * {
@@ -91,27 +85,26 @@ footer {visibility: hidden;}
     }
     div.stButton > button:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(118, 75, 162, 0.5);
+        box-shadow: 0 8px 25px rgba(0, 168, 255, 0.6);
     }
 
-    /* Input Fields Styling */
+    /* 4. Input Fields Styling (Dark & Transparent) */
     .stTextInput input, .stNumberInput input, .stSelectbox > div > div {
-        background-color: rgba(255, 255, 255, 0.9) !important;
-        color: #1e293b !important;
-        border: 1px solid #cbd5e1 !important;
-        border-radius: 10px;
-        box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        background-color: rgba(0, 0, 0, 0.25) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 8px;
     }
     .stTextInput input:focus, .stNumberInput input:focus {
-        border: 1px solid #667eea !important;
-        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2) !important;
+        border: 1px solid #00a8ff !important; /* Glowing blue border on click */
+        box-shadow: 0 0 10px rgba(0, 168, 255, 0.3) !important;
     }
     
-    /* Sidebar Styling */
+    /* 5. Dark Sidebar Styling */
     [data-testid="stSidebar"] {
-        background-color: rgba(248, 250, 252, 0.9) !important;
+        background-color: rgba(10, 17, 40, 0.7) !important;
         backdrop-filter: blur(20px);
-        border-right: 1px solid #e2e8f0;
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
     }
     </style>
 """, unsafe_allow_html=True)
@@ -205,12 +198,13 @@ if "authenticated" not in st.session_state:
     st.session_state.username = None
 
 if not st.session_state.authenticated:
-    # Centered login layout
-    st.markdown("<br><br>", unsafe_allow_html=True) # Push down slightly
-    _, col, _ = st.columns([1, 1.2, 1])
-    with col:
-        st.title("ClearSpend AI")
-        st.markdown("Securely manage your capital allocations.")
+    st.markdown("<br><br><br>", unsafe_allow_html=True)
+    
+    col_spacer1, col_login, col_spacer2 = st.columns([1, 1.2, 1])
+    
+    with col_login:
+        st.image("ClearSpend Logo.png", use_container_width=True)
+        st.markdown("<h2 style='text-align: center; color: white;'>Authenticate Account</h2>", unsafe_allow_html=True)
         
         tab1, tab2 = st.tabs(["🔑 Log In", "📝 Register"])
         
@@ -219,7 +213,7 @@ if not st.session_state.authenticated:
                 log_user = st.text_input("Username")
                 log_pass = st.text_input("Password", type="password")
                 st.markdown("<br>", unsafe_allow_html=True)
-                submit_login = st.form_submit_button("Authenticate User", use_container_width=True)
+                submit_login = st.form_submit_button("LOGIN", use_container_width=True)
                 
                 if submit_login:
                     user_id = login_user(log_user, log_pass)
@@ -236,7 +230,7 @@ if not st.session_state.authenticated:
                 reg_user = st.text_input("Choose Username")
                 reg_pass = st.text_input("Choose Password", type="password")
                 st.markdown("<br>", unsafe_allow_html=True)
-                submit_reg = st.form_submit_button("Create Account", use_container_width=True)
+                submit_reg = st.form_submit_button("REGISTER", use_container_width=True)
                 
                 if submit_reg:
                     if len(reg_user) < 3 or len(reg_pass) < 5:
@@ -250,6 +244,8 @@ if not st.session_state.authenticated:
 # --- 5. Main App UI ---
 df = load_data(st.session_state.user_id)
 
+st.sidebar.image("ClearSpend Logo.png", use_container_width=True)
+st.sidebar.markdown("---")
 st.sidebar.title(f"👤 {st.session_state.username}")
 st.sidebar.markdown("---")
 page = st.sidebar.radio("Navigation", ["📊 Dashboard", "➕ Log Expense", "📜 Transaction Ledger"])
@@ -270,8 +266,8 @@ if st.sidebar.button("🚪 Log Out", use_container_width=True):
 
 # --- Page Routing ---
 if page == "📊 Dashboard":
-    st.title("Financial Overview")
-    st.markdown("Track your spending habits and budget utilization.")
+    st.title("ClearSpend Financial Analytics")
+    st.markdown("Quantitative Analysis of Expenditure Volatility and Budget Utilization.")
     
     this_month = date.today().replace(day=1)
     monthly_spend = df[df['Date'] >= this_month]['Amount'].sum() if not df.empty else 0
@@ -293,7 +289,6 @@ if page == "📊 Dashboard":
         daily_df = df[df['Date'] == today]
         monthly_df = df[(df['Date'] >= today.replace(day=1))]
         
-        # 3 Clean Metric Cards
         col1, col2, col3 = st.columns(3)
         with col1:
             st.metric("Spent Today", f"Rs. {daily_df['Amount'].sum():,.2f}")
@@ -305,7 +300,6 @@ if page == "📊 Dashboard":
             
         st.markdown("<br>", unsafe_allow_html=True)
         
-        # Charts (Updated to light theme)
         chart_col1, chart_col2 = st.columns([1, 1.5])
         
         with chart_col1:
@@ -313,8 +307,9 @@ if page == "📊 Dashboard":
             if daily_df.empty and monthly_df.empty:
                 st.write("No categories to display.")
             else:
-                fig_pie = px.pie(monthly_df, values='Amount', names='Category', hole=0.7, template="plotly_white", 
-                                 color_discrete_sequence=px.colors.qualitative.Pastel)
+                # Updated Plotly theme to dark mode to match UI
+                fig_pie = px.pie(monthly_df, values='Amount', names='Category', hole=0.7, template="plotly_dark", 
+                                 color_discrete_sequence=["#00a8ff", "#0055ff", "#4db8ff", "#80ccff"])
                 fig_pie.update_layout(margin=dict(t=0, b=0, l=0, r=0), showlegend=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 fig_pie.update_traces(textposition='inside', textinfo='percent+label')
                 st.plotly_chart(fig_pie, use_container_width=True)
@@ -325,14 +320,13 @@ if page == "📊 Dashboard":
                 st.write("No trends to display.")
             else:
                 trend_df = monthly_df.groupby('Date')['Amount'].sum().reset_index()
-                fig_bar = px.bar(trend_df, x='Date', y='Amount', template="plotly_white", color_discrete_sequence=['#4f46e5'])
+                fig_bar = px.bar(trend_df, x='Date', y='Amount', template="plotly_dark", color_discrete_sequence=['#00a8ff'])
                 fig_bar.update_layout(margin=dict(t=0, b=0, l=0, r=0), xaxis_title="", yaxis_title="Amount (Rs.)", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 st.plotly_chart(fig_bar, use_container_width=True)
 
 elif page == "➕ Log Expense":
     st.title("Record a Transaction")
     
-    # Center the form nicely
     _, col, _ = st.columns([1, 2, 1])
     with col:
         with st.form("expense_form", clear_on_submit=True):
@@ -341,7 +335,7 @@ elif page == "➕ Log Expense":
             amount = st.number_input("Amount (Rs.)", min_value=0.0, format="%.2f", step=100.0)
             description = st.text_input("Note (Optional)")
             st.markdown("<br>", unsafe_allow_html=True)
-            submitted = st.form_submit_button("Save Expense", use_container_width=True)
+            submitted = st.form_submit_button("SAVE EXPENSE", use_container_width=True)
             
             if submitted:
                 if amount > 0:
@@ -351,7 +345,7 @@ elif page == "➕ Log Expense":
                     st.error("Amount must be greater than zero.")
 
 elif page == "📜 Transaction Ledger":
-    st.title("Your Records")
+    st.title("ClearSpend Transaction Records")
     
     if df.empty:
         st.info("Your ledger is empty.")
