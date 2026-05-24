@@ -8,20 +8,43 @@ from datetime import datetime, date
 # --- 1. Page Configuration ---
 st.set_page_config(page_title="Fahad Shahbaz Project", page_icon="💳", layout="wide", initial_sidebar_state="expanded")
 
-# --- 2. Clean, Safe Modern CSS ---
-# This CSS is lightweight and will NOT hide your content.
+# --- 2. Animated Gradient CSS (Safe Layout Version) ---
 st.markdown("""
     <style>
     header {visibility: hidden;}
     footer {visibility: hidden;}
     
+    /* 1. The Animated Background */
+    .stApp {
+        background: linear-gradient(-45deg, #050914, #0a1128, #10192b, #001219);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        color: #e0e6ed;
+    }
+    
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* 2. THE CRITICAL FIX: Keep UI above the animation */
+    .stMainBlockContainer, .block-container {
+        position: relative !important;
+        z-index: 10 !important;
+        padding-top: 2rem !important;
+        background: transparent !important;
+    }
+
     /* Clean rounded metric cards */
     div[data-testid="metric-container"] {
-        background-color: #1E212B;
-        border: 1px solid #2D313F;
+        background-color: rgba(30, 33, 43, 0.7) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(45, 49, 63, 0.8) !important;
         padding: 20px;
         border-radius: 12px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     }
     
     /* Make metric text pop */
@@ -35,14 +58,30 @@ st.markdown("""
 
     /* Modern Buttons */
     div.stButton > button {
+        background-color: rgba(0, 230, 118, 0.1);
+        border: 1px solid rgba(0, 230, 118, 0.3);
+        color: #00E676;
         border-radius: 8px;
         font-weight: 600;
-        transition: all 0.2s ease-in-out;
+        transition: all 0.3s ease-in-out;
     }
     div.stButton > button:hover {
-        border-color: #00E676;
-        color: #00E676;
-        box-shadow: 0 4px 12px rgba(0, 230, 118, 0.2);
+        background-color: #00E676;
+        color: #050914 !important;
+        box-shadow: 0 4px 15px rgba(0, 230, 118, 0.4);
+        border: 1px solid #00E676;
+    }
+
+    /* Input Fields Styling */
+    .stTextInput input, .stNumberInput input, .stSelectbox > div > div {
+        background-color: rgba(0, 0, 0, 0.4) !important;
+        color: #00E676 !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 8px;
+    }
+    .stTextInput input:focus, .stNumberInput input:focus {
+        border: 1px solid #00E676 !important;
+        box-shadow: 0 0 10px rgba(0, 230, 118, 0.2) !important;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -139,7 +178,7 @@ if not st.session_state.authenticated:
     # Centered login layout
     _, col, _ = st.columns([1, 1.2, 1])
     with col:
-        st.title("Welcome to FinTrack 💳")
+        st.title("Welcome to FAM 💳")
         st.markdown("Please log in or create an account to manage your finances.")
         
         tab1, tab2 = st.tabs(["🔑 Log In", "📝 Register"])
@@ -243,7 +282,7 @@ if page == "📊 Dashboard":
             else:
                 fig_pie = px.pie(monthly_df, values='Amount', names='Category', hole=0.7, template="plotly_dark", 
                                  color_discrete_sequence=px.colors.qualitative.Set2)
-                fig_pie.update_layout(margin=dict(t=0, b=0, l=0, r=0), showlegend=False)
+                fig_pie.update_layout(margin=dict(t=0, b=0, l=0, r=0), showlegend=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 fig_pie.update_traces(textposition='inside', textinfo='percent+label')
                 st.plotly_chart(fig_pie, use_container_width=True)
                 
@@ -254,7 +293,7 @@ if page == "📊 Dashboard":
             else:
                 trend_df = monthly_df.groupby('Date')['Amount'].sum().reset_index()
                 fig_bar = px.bar(trend_df, x='Date', y='Amount', template="plotly_dark", color_discrete_sequence=['#00E676'])
-                fig_bar.update_layout(margin=dict(t=0, b=0, l=0, r=0), xaxis_title="", yaxis_title="Amount (Rs.)")
+                fig_bar.update_layout(margin=dict(t=0, b=0, l=0, r=0), xaxis_title="", yaxis_title="Amount (Rs.)", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 st.plotly_chart(fig_bar, use_container_width=True)
 
 elif page == "➕ Log Expense":
