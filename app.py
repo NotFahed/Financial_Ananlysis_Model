@@ -6,7 +6,7 @@ import hashlib
 from datetime import datetime, date
 
 # --- 1. Page Configuration ---
-st.set_page_config(page_title="Fahad Shahbaz Project", page_icon="💳", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="ClearSpend AI", page_icon="💳", layout="wide", initial_sidebar_state="expanded")
 
 # --- 2. Light Theme Animated CSS ---
 st.markdown("""
