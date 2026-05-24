@@ -13,20 +13,28 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# --- 2. Dark Glassmorphism CSS (Matched to ClearSpend Logo) ---
+# --- 2. Professional Light Theme Animated CSS ---
 st.markdown("""
     <style>
     /* Hide footer and adjust header */
     [data-testid="stHeader"] {background: transparent !important;}
     footer {visibility: hidden;}
     
-    /* 1. Dark Modern Gradient Background (Navy to Deep Blue) */
+    /* Light Blue Circular/Radial Animated Gradient Background */
     .stApp {
-        background: linear-gradient(135deg, #0a1128 0%, #162238 50%, #082d5a 100%);
+        background: radial-gradient(circle at 50% 50%, #e0f2fe, #daf5f0, #f0fdfa, #e0f2fe);
+        background-size: 200% 200%;
+        animation: circularBG 12s ease-in-out infinite;
         background-attachment: fixed;
     }
+    
+    @keyframes circularBG {
+        0% { background-position: 0% 0%; }
+        50% { background-position: 100% 100%; }
+        100% { background-position: 0% 0%; }
+    }
 
-    /* Keep UI above background */
+    /* Keep UI elements properly structured */
     .stMainBlockContainer, .block-container {
         position: relative !important;
         z-index: 10 !important;
@@ -34,77 +42,85 @@ st.markdown("""
         background: transparent !important;
     }
 
-    /* Force Light Text for Dark Theme */
-    h1, h2, h3, p, span, label, .stMarkdown, div[data-testid="stMetricValue"] {
-        color: #e2e8f0 !important; 
+    /* Clear Dark Text for High Contrast and Readability */
+    h1, h2, h3, p, span, label, .stMarkdown {
+        color: #0f172a !important; /* Deep dark Slate color */
+        font-weight: 500;
+    }
+    
+    /* Input Labels Styling */
+    .stTextInput label, .stNumberInput label, .stSelectbox label {
+        color: #1e293b !important;
+        font-weight: 600 !important;
     }
 
-    /* 2. THE GLASSMORPHISM LOGIN BOX (Like your image) */
+    /* THE LOGIN BOX: High Contrast Clear Card so nothing merges */
     .stForm {
-        background: rgba(255, 255, 255, 0.05) !important; /* Highly transparent */
-        backdrop-filter: blur(16px) saturate(120%);
-        -webkit-backdrop-filter: blur(16px) saturate(120%);
-        border: 1px solid rgba(0, 168, 255, 0.3) !important; /* Light blue glowing edge */
-        border-radius: 20px !important;
-        padding: 40px !important;
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 0 0 20px rgba(0, 168, 255, 0.1) !important;
+        background: rgba(255, 255, 255, 0.95) !important; 
+        border: 2px solid #00a8ff !important; /* Clear border matching your logo */
+        border-radius: 16px !important;
+        padding: 30px !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
     }
 
-    /* Clean rounded metric cards for dashboard */
+    /* Clean Metric Cards for Dashboard */
     div[data-testid="metric-container"] {
-        background: rgba(255, 255, 255, 0.05) !important;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border: 1px solid rgba(0, 168, 255, 0.2) !important;
+        background: rgba(255, 255, 255, 0.9) !important;
+        border: 1px solid #cbd5e1 !important;
         padding: 20px;
-        border-radius: 16px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
     }
     
     div[data-testid="metric-container"] label {
-        color: #94a3b8 !important; 
+        color: #475569 !important; 
+        font-weight: 600;
     }
     div[data-testid="metric-container"] div[data-testid="stMetricValue"] {
-        color: #00a8ff !important; /* Logo vibrant blue */
+        color: #0055ff !important; 
+        font-weight: 700;
     }
 
-    /* 3. Modern Blue Gradient Buttons (Logo colors) */
+    /* Modern Blue Gradient Buttons */
     div.stButton > button {
-        background: linear-gradient(90deg, #0055ff 0%, #00a8ff 100%); /* Deep blue to Light blue */
+        background: linear-gradient(90deg, #0055ff 0%, #00a8ff 100%); 
         border: none;
         color: #ffffff !important;
         border-radius: 8px;
         font-weight: 600;
-        letter-spacing: 1px;
         padding: 10px 20px;
-        box-shadow: 0 4px 15px rgba(0, 168, 255, 0.4);
-        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 12px rgba(0, 168, 255, 0.2);
+        transition: all 0.2s ease;
     }
     div.stButton > button * {
         color: #ffffff !important;
     }
     div.stButton > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(0, 168, 255, 0.6);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(0, 168, 255, 0.3);
     }
 
-    /* 4. Input Fields Styling (Dark & Transparent) */
+    /* Input Fields Text Color and Background Fix */
     .stTextInput input, .stNumberInput input, .stSelectbox > div > div {
-        background-color: rgba(0, 0, 0, 0.25) !important;
-        color: #ffffff !important;
-        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
         border-radius: 8px;
     }
-    .stTextInput input:focus, .stNumberInput input:focus {
-        border: 1px solid #00a8ff !important; /* Glowing blue border on click */
-        box-shadow: 0 0 10px rgba(0, 168, 255, 0.3) !important;
+    
+    /* Tabs text visibility adjustments */
+    button[data-baseweb="tab"] p {
+        color: #475569 !important;
+    }
+    button[aria-selected="true"] p {
+        color: #0055ff !important;
+        font-weight: bold;
     }
     
-    /* 5. Dark Sidebar Styling */
+    /* Sidebar Layout */
     [data-testid="stSidebar"] {
-        background-color: rgba(10, 17, 40, 0.7) !important;
-        backdrop-filter: blur(20px);
-        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        background-color: #f8fafc !important;
+        border-right: 1px solid #e2e8f0;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -198,13 +214,18 @@ if "authenticated" not in st.session_state:
     st.session_state.username = None
 
 if not st.session_state.authenticated:
-    st.markdown("<br><br><br>", unsafe_allow_html=True)
+    st.markdown("<br><br>", unsafe_allow_html=True)
     
     col_spacer1, col_login, col_spacer2 = st.columns([1, 1.2, 1])
     
     with col_login:
-        st.image("ClearSpend Logo.png", use_container_width=True)
-        st.markdown("<h2 style='text-align: center; color: white;'>Authenticate Account</h2>", unsafe_allow_html=True)
+        # Logo positioned cleanly on the left side and smaller
+        logo_col, _ = st.columns([1, 4])
+        with logo_col:
+            st.image("ClearSpend Logo.png", width=75)
+            
+        st.markdown("<h2 style='color: #0f172a; margin-top: 10px; font-weight: 700;'>Authenticate Account</h2>", unsafe_allow_html=True)
+        st.markdown("<p style='color: #475569;'>Securely manage your capital allocations.</p>", unsafe_allow_html=True)
         
         tab1, tab2 = st.tabs(["🔑 Log In", "📝 Register"])
         
@@ -244,7 +265,9 @@ if not st.session_state.authenticated:
 # --- 5. Main App UI ---
 df = load_data(st.session_state.user_id)
 
-st.sidebar.image("ClearSpend Logo.png", use_container_width=True)
+# Sidebar layout with small left logo
+sidebar_logo_col, _ = st.columns([1, 2])
+st.sidebar.image("ClearSpend Logo.png", width=90)
 st.sidebar.markdown("---")
 st.sidebar.title(f"👤 {st.session_state.username}")
 st.sidebar.markdown("---")
@@ -307,8 +330,8 @@ if page == "📊 Dashboard":
             if daily_df.empty and monthly_df.empty:
                 st.write("No categories to display.")
             else:
-                # Updated Plotly theme to dark mode to match UI
-                fig_pie = px.pie(monthly_df, values='Amount', names='Category', hole=0.7, template="plotly_dark", 
+                # Updated to white template for high contrast light mode
+                fig_pie = px.pie(monthly_df, values='Amount', names='Category', hole=0.7, template="plotly_white", 
                                  color_discrete_sequence=["#00a8ff", "#0055ff", "#4db8ff", "#80ccff"])
                 fig_pie.update_layout(margin=dict(t=0, b=0, l=0, r=0), showlegend=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 fig_pie.update_traces(textposition='inside', textinfo='percent+label')
@@ -320,7 +343,7 @@ if page == "📊 Dashboard":
                 st.write("No trends to display.")
             else:
                 trend_df = monthly_df.groupby('Date')['Amount'].sum().reset_index()
-                fig_bar = px.bar(trend_df, x='Date', y='Amount', template="plotly_dark", color_discrete_sequence=['#00a8ff'])
+                fig_bar = px.bar(trend_df, x='Date', y='Amount', template="plotly_white", color_discrete_sequence=['#0d9488'])
                 fig_bar.update_layout(margin=dict(t=0, b=0, l=0, r=0), xaxis_title="", yaxis_title="Amount (Rs.)", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 st.plotly_chart(fig_bar, use_container_width=True)
 
