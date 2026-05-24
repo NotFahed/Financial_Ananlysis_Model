@@ -209,7 +209,7 @@ if not st.session_state.authenticated:
     st.markdown("<br><br>", unsafe_allow_html=True) # Push down slightly
     _, col, _ = st.columns([1, 1.2, 1])
     with col:
-        st.title("FinTrack Portal 💳")
+        st.title("ClearSpend AI")
         st.markdown("Securely manage your capital allocations.")
         
         tab1, tab2 = st.tabs(["🔑 Log In", "📝 Register"])
