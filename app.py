@@ -13,7 +13,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# --- 2. Sky Blue Professional CSS ---
+# --- 2. Advanced Sky Blue & Eye-Catching CSS ---
 st.markdown("""
     <style>
     /* Hide footer and adjust header */
@@ -24,8 +24,29 @@ st.markdown("""
     .stApp {
         background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
         background-size: 200% 200%;
-        animation: skyBG 12s ease infinite;
+        animation: skyBG 15s ease infinite;
         background-attachment: fixed;
+    }
+    
+    /* EYE CATCHING ELEMENTS: Animated Floating Glass Orbs */
+    .stApp::before, .stApp::after {
+        content: '';
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(60px);
+        z-index: 0;
+        animation: floatOrb 20s infinite ease-in-out alternate;
+    }
+    .stApp::before {
+        width: 400px; height: 400px;
+        background: rgba(2, 132, 199, 0.2);
+        top: -10%; left: 5%;
+    }
+    .stApp::after {
+        width: 500px; height: 500px;
+        background: rgba(14, 165, 233, 0.15);
+        bottom: -10%; right: 5%;
+        animation-delay: -10s;
     }
     
     @keyframes skyBG {
@@ -33,12 +54,16 @@ st.markdown("""
         50% { background-position: 100% 50%; }
         100% { background-position: 0% 50%; }
     }
+    @keyframes floatOrb {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(50px, -50px) scale(1.1); }
+    }
 
     /* Keep UI elements above background */
     .stMainBlockContainer, .block-container {
         position: relative !important;
         z-index: 10 !important;
-        padding-top: 2rem !important;
+        padding-top: 1rem !important; /* REDUCED PADDING TO MOVE LOGO UP */
         background: transparent !important;
     }
 
@@ -50,20 +75,20 @@ st.markdown("""
     /* THE LOGIN BOX & REGULAR CARDS: White Glass look */
     .stForm, .card-container {
         background: rgba(255, 255, 255, 0.85) !important; 
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255,255,255, 0.5) !important;
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255,255,255, 0.8) !important;
         border-radius: 16px !important;
         padding: 30px !important;
-        box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1) !important;
+        box-shadow: 0 15px 35px rgba(2, 132, 199, 0.15) !important;
     }
 
     /* Clean Metric Cards for Dashboard */
     div[data-testid="metric-container"] {
-        background: rgba(255, 255, 255, 0.9) !important;
+        background: rgba(255, 255, 255, 0.95) !important;
         border: 1px solid #bae6fd !important;
         padding: 20px;
         border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.05);
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
     }
     
     div[data-testid="metric-container"] label {
@@ -71,7 +96,7 @@ st.markdown("""
         font-weight: 600;
     }
     div[data-testid="metric-container"] div[data-testid="stMetricValue"] {
-        color: #0284c7 !important; /* Deep Sky Blue Accent */
+        color: #0284c7 !important; 
         font-weight: 800;
     }
 
@@ -83,15 +108,15 @@ st.markdown("""
         border-radius: 8px;
         font-weight: 600;
         padding: 12px 20px;
-        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
-        transition: all 0.2s ease;
+        box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+        transition: all 0.3s ease;
     }
     div.stButton > button * {
         color: #ffffff !important;
     }
     div.stButton > button:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4);
+        box-shadow: 0 8px 25px rgba(2, 132, 199, 0.5);
     }
 
     /* Input Fields */
@@ -102,18 +127,26 @@ st.markdown("""
         border-radius: 8px;
     }
     
-    /* Custom Big Balance Card CSS */
+    /* CUSTOM BIG BALANCE CARD: High Contrast Dark Slate so it pops out */
     .big-balance-card {
-        background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-        padding: 30px;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        padding: 35px;
         border-radius: 20px;
-        color: white !important;
         text-align: center;
-        box-shadow: 0 10px 30px rgba(2, 132, 199, 0.4);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255,255,255,0.1);
         margin-bottom: 25px;
+        position: relative;
+        overflow: hidden;
     }
-    .big-balance-card h3 { color: #e0f2fe !important; margin-bottom: 5px; font-weight: 500;}
-    .big-balance-card h1 { color: #ffffff !important; font-size: 3.5rem !important; margin: 0; font-weight: 800;}
+    /* Small glow effect inside the card */
+    .big-balance-card::before {
+        content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+        background: radial-gradient(circle, rgba(14,165,233,0.1) 0%, transparent 60%);
+        pointer-events: none;
+    }
+    .big-balance-card h3 { color: #38bdf8 !important; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 1px;}
+    .big-balance-card h1 { color: #ffffff !important; font-size: 4rem !important; margin: 0; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.3);}
     
     /* Sidebar Layout */
     [data-testid="stSidebar"] {
@@ -206,21 +239,19 @@ def delete_data(record_id, user_id):
     conn.commit()
     conn.close()
 
-# --- 4. Login System (SPLIT LAYOUT) ---
+# --- 4. Login System (SPLIT LAYOUT WITH COPYRIGHT) ---
 if "authenticated" not in st.session_state:
     st.session_state.authenticated = False
     st.session_state.user_id = None
     st.session_state.username = None
 
 if not st.session_state.authenticated:
-    st.markdown("<br><br>", unsafe_allow_html=True)
     
     # Left Side (Logo & Info) | Right Side (Login Box)
-    col_left, col_space, col_right = st.columns([1.2, 0.2, 1])
+    col_left, col_space, col_right = st.columns([1.2, 0.1, 1.2])
     
     with col_left:
-        st.markdown("<br><br>", unsafe_allow_html=True)
-        # Bara Logo Left Par
+        # Extra spacing removed to push logo UP
         st.image("ClearSpend Logo.png", width=350)
         st.markdown("<h1 style='font-size: 3rem; margin-bottom: 0;'>Financial Clarity.</h1>", unsafe_allow_html=True)
         st.markdown("<h3 style='color: #0284c7; margin-top: 0;'>Simplified.</h3>", unsafe_allow_html=True)
@@ -262,12 +293,21 @@ if not st.session_state.authenticated:
                             st.success("Account created successfully! You can now log in.")
                         else:
                             st.error("Username already exists. Try another.")
+                            
+    # THE COPYRIGHT SECTION FIXED AT THE BOTTOM
+    st.markdown("""
+        <div style='position: fixed; bottom: 20px; width: 100%; text-align: center; left: 0; z-index: 100;'>
+            <p style='color: #475569; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.5px;'>
+                &copy; 2026 Fahad Shahbaz Kamyana. All rights reserved.
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
+    
     st.stop()
 
 # --- 5. Main App UI ---
 df = load_data(st.session_state.user_id)
 
-# Redesigned Sidebar
 st.sidebar.image("ClearSpend Logo.png", width=180)
 st.sidebar.markdown(f"<h3 style='color: #0284c7;'>Hello, {st.session_state.username} 👋</h3>", unsafe_allow_html=True)
 st.sidebar.markdown("---")
@@ -295,7 +335,7 @@ if page == "📊 Dashboard Area":
     monthly_spend = df[df['Date'] >= this_month]['Amount'].sum() if not df.empty else 0
     remaining_balance = budget_limit - monthly_spend
     
-    # 1. MEGA REMAINING BALANCE CARD
+    # 1. HIGH CONTRAST REMAINING BALANCE CARD
     if remaining_balance >= 0:
         st.markdown(f"""
             <div class='big-balance-card'>
@@ -305,8 +345,8 @@ if page == "📊 Dashboard Area":
         """, unsafe_allow_html=True)
     else:
          st.markdown(f"""
-            <div class='big-balance-card' style='background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);'>
-                <h3>Overbudget Warning!</h3>
+            <div class='big-balance-card' style='background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%);'>
+                <h3 style='color: #fca5a5 !important;'>Overbudget Warning!</h3>
                 <h1>Rs. {abs(remaining_balance):,.2f} (Over)</h1>
             </div>
         """, unsafe_allow_html=True)
@@ -320,7 +360,6 @@ if page == "📊 Dashboard Area":
         daily_df = df[df['Date'] == today]
         monthly_df = df[(df['Date'] >= today.replace(day=1))]
         
-        # 3 Clean Metric Cards
         col1, col2, col3 = st.columns(3)
         with col1:
             st.metric("Spent Today", f"Rs. {daily_df['Amount'].sum():,.2f}")
@@ -332,7 +371,6 @@ if page == "📊 Dashboard Area":
             
         st.markdown("<br>", unsafe_allow_html=True)
         
-        # Charts and Recent Transactions Side-by-Side
         st.markdown("### 📉 Financial Breakdown")
         chart_col1, chart_col2 = st.columns([1.2, 1])
         
@@ -340,7 +378,6 @@ if page == "📊 Dashboard Area":
             if monthly_df.empty:
                 st.write("No categories to display.")
             else:
-                # Updated to match sky blue theme
                 fig_pie = px.pie(monthly_df, values='Amount', names='Category', hole=0.65, template="plotly_white", 
                                  title="Expenditure by Category",
                                  color_discrete_sequence=["#0284c7", "#0ea5e9", "#38bdf8", "#7dd3fc"])
@@ -351,7 +388,6 @@ if page == "📊 Dashboard Area":
         with chart_col2:
             st.markdown("**Recent Transactions**")
             if not df.empty:
-                # Show top 5 most recent transactions cleanly
                 recent_df = df.sort_values(by="Date", ascending=False).head(5)
                 st.dataframe(recent_df[['Date', 'Category', 'Amount']], use_container_width=True, hide_index=True)
             else:
