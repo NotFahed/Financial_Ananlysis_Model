@@ -8,18 +8,17 @@ from datetime import datetime, date
 # --- 1. Page Configuration ---
 st.set_page_config(page_title="Fahad Shahbaz Project", page_icon="💳", layout="wide", initial_sidebar_state="expanded")
 
-# --- 2. Animated Gradient CSS (Safe Layout Version) ---
+# --- 2. Light Theme Animated CSS ---
 st.markdown("""
     <style>
     header {visibility: hidden;}
     footer {visibility: hidden;}
     
-    /* 1. The Animated Background */
+    /* 1. Soft Light Animated Gradient Background */
     .stApp {
-        background: linear-gradient(-45deg, #050914, #0a1128, #10192b, #001219);
+        background: linear-gradient(-45deg, #f5f7fa, #c3cfe2, #e0c3fc, #8ec5fc);
         background-size: 400% 400%;
         animation: gradientBG 15s ease infinite;
-        color: #e0e6ed;
     }
     
     @keyframes gradientBG {
@@ -36,52 +35,81 @@ st.markdown("""
         background: transparent !important;
     }
 
+    /* Force Dark Text for Light Theme */
+    h1, h2, h3, p, span, label, .stMarkdown {
+        color: #1e293b !important;
+    }
+
+    /* 3. Modern Glassmorphism Forms (Login Box) */
+    .stForm {
+        background: rgba(255, 255, 255, 0.6) !important;
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.8) !important;
+        border-radius: 24px !important;
+        padding: 30px !important;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08) !important;
+    }
+
     /* Clean rounded metric cards */
     div[data-testid="metric-container"] {
-        background-color: rgba(30, 33, 43, 0.7) !important;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border: 1px solid rgba(45, 49, 63, 0.8) !important;
+        background: rgba(255, 255, 255, 0.7) !important;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.9) !important;
         padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
     }
     
     /* Make metric text pop */
     div[data-testid="metric-container"] label {
-        color: #A0AEC0 !important;
+        color: #64748b !important;
+        font-weight: 600;
     }
     div[data-testid="metric-container"] div[data-testid="stMetricValue"] {
-        color: #00E676 !important;
-        font-weight: 700;
+        color: #4f46e5 !important; /* Indigo accent */
+        font-weight: 800;
     }
 
-    /* Modern Buttons */
+    /* Modern Gradient Buttons */
     div.stButton > button {
-        background-color: rgba(0, 230, 118, 0.1);
-        border: 1px solid rgba(0, 230, 118, 0.3);
-        color: #00E676;
-        border-radius: 8px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: #ffffff !important;
+        border-radius: 12px;
         font-weight: 600;
+        letter-spacing: 0.5px;
+        padding: 10px 20px;
+        box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
         transition: all 0.3s ease-in-out;
     }
+    div.stButton > button * {
+        color: #ffffff !important;
+    }
     div.stButton > button:hover {
-        background-color: #00E676;
-        color: #050914 !important;
-        box-shadow: 0 4px 15px rgba(0, 230, 118, 0.4);
-        border: 1px solid #00E676;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(118, 75, 162, 0.5);
     }
 
     /* Input Fields Styling */
     .stTextInput input, .stNumberInput input, .stSelectbox > div > div {
-        background-color: rgba(0, 0, 0, 0.4) !important;
-        color: #00E676 !important;
-        border: 1px solid rgba(255, 255, 255, 0.1) !important;
-        border-radius: 8px;
+        background-color: rgba(255, 255, 255, 0.9) !important;
+        color: #1e293b !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 10px;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
     }
     .stTextInput input:focus, .stNumberInput input:focus {
-        border: 1px solid #00E676 !important;
-        box-shadow: 0 0 10px rgba(0, 230, 118, 0.2) !important;
+        border: 1px solid #667eea !important;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2) !important;
+    }
+    
+    /* Sidebar Styling */
+    [data-testid="stSidebar"] {
+        background-color: rgba(248, 250, 252, 0.9) !important;
+        backdrop-filter: blur(20px);
+        border-right: 1px solid #e2e8f0;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -176,10 +204,11 @@ if "authenticated" not in st.session_state:
 
 if not st.session_state.authenticated:
     # Centered login layout
+    st.markdown("<br><br>", unsafe_allow_html=True) # Push down slightly
     _, col, _ = st.columns([1, 1.2, 1])
     with col:
-        st.title("Welcome to FAM 💳")
-        st.markdown("Please log in or create an account to manage your finances.")
+        st.title("FinTrack Portal 💳")
+        st.markdown("Securely manage your capital allocations.")
         
         tab1, tab2 = st.tabs(["🔑 Log In", "📝 Register"])
         
@@ -187,7 +216,8 @@ if not st.session_state.authenticated:
             with st.form("login_form"):
                 log_user = st.text_input("Username")
                 log_pass = st.text_input("Password", type="password")
-                submit_login = st.form_submit_button("Access Dashboard", use_container_width=True)
+                st.markdown("<br>", unsafe_allow_html=True)
+                submit_login = st.form_submit_button("Authenticate User", use_container_width=True)
                 
                 if submit_login:
                     user_id = login_user(log_user, log_pass)
@@ -203,6 +233,7 @@ if not st.session_state.authenticated:
             with st.form("register_form"):
                 reg_user = st.text_input("Choose Username")
                 reg_pass = st.text_input("Choose Password", type="password")
+                st.markdown("<br>", unsafe_allow_html=True)
                 submit_reg = st.form_submit_button("Create Account", use_container_width=True)
                 
                 if submit_reg:
@@ -272,7 +303,7 @@ if page == "📊 Dashboard":
             
         st.markdown("<br>", unsafe_allow_html=True)
         
-        # Charts
+        # Charts (Updated to light theme)
         chart_col1, chart_col2 = st.columns([1, 1.5])
         
         with chart_col1:
@@ -280,8 +311,8 @@ if page == "📊 Dashboard":
             if daily_df.empty and monthly_df.empty:
                 st.write("No categories to display.")
             else:
-                fig_pie = px.pie(monthly_df, values='Amount', names='Category', hole=0.7, template="plotly_dark", 
-                                 color_discrete_sequence=px.colors.qualitative.Set2)
+                fig_pie = px.pie(monthly_df, values='Amount', names='Category', hole=0.7, template="plotly_white", 
+                                 color_discrete_sequence=px.colors.qualitative.Pastel)
                 fig_pie.update_layout(margin=dict(t=0, b=0, l=0, r=0), showlegend=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 fig_pie.update_traces(textposition='inside', textinfo='percent+label')
                 st.plotly_chart(fig_pie, use_container_width=True)
@@ -292,7 +323,7 @@ if page == "📊 Dashboard":
                 st.write("No trends to display.")
             else:
                 trend_df = monthly_df.groupby('Date')['Amount'].sum().reset_index()
-                fig_bar = px.bar(trend_df, x='Date', y='Amount', template="plotly_dark", color_discrete_sequence=['#00E676'])
+                fig_bar = px.bar(trend_df, x='Date', y='Amount', template="plotly_white", color_discrete_sequence=['#4f46e5'])
                 fig_bar.update_layout(margin=dict(t=0, b=0, l=0, r=0), xaxis_title="", yaxis_title="Amount (Rs.)", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 st.plotly_chart(fig_bar, use_container_width=True)
 
@@ -307,6 +338,7 @@ elif page == "➕ Log Expense":
             category = st.selectbox("Category", CATEGORIES)
             amount = st.number_input("Amount (Rs.)", min_value=0.0, format="%.2f", step=100.0)
             description = st.text_input("Note (Optional)")
+            st.markdown("<br>", unsafe_allow_html=True)
             submitted = st.form_submit_button("Save Expense", use_container_width=True)
             
             if submitted:
@@ -357,6 +389,7 @@ elif page == "📜 Transaction Ledger":
                         new_amt = st.number_input("Amount (Rs.)", min_value=0.0, value=float(current_row['Amount']), step=100.0)
                         new_desc = st.text_input("Note", value=current_row['Description'] if pd.notna(current_row['Description']) else "")
                         
+                        st.markdown("<br>", unsafe_allow_html=True)
                         b1, b2 = st.columns(2)
                         if b1.form_submit_button("💾 Save Changes", use_container_width=True):
                             update_data(selected_id, st.session_state.user_id, new_date, new_cat, new_amt, new_desc)
