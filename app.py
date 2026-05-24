@@ -11,7 +11,9 @@ st.set_page_config(page_title="Fahad Shahbaz Project", page_icon="💳", layout=
 # --- 2. Light Theme Animated CSS ---
 st.markdown("""
     <style>
-    header {visibility: hidden;}
+    /* Hide footer, but make header transparent so the sidebar button still works */
+[data-testid="stHeader"] {background: transparent !important;}
+footer {visibility: hidden;}
     footer {visibility: hidden;}
     
     /* 1. Soft Light Animated Gradient Background */
