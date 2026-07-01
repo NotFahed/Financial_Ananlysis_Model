@@ -112,7 +112,7 @@ if not st.session_state.authenticated:
     with col_left:
         st.image("ClearSpend Logo.png", width=350)
         st.markdown("<h1 style='font-size: 3rem; margin-bottom: 0;'>Financial Clarity.</h1><h3 style='color: #0284c7;'>AI-Powered.</h3>", unsafe_allow_html=True)
-        st.markdown("<p style='font-size: 1.1rem; color: #334155;'>ClearSpend AI utilizes machine learning and OCR to automate, predict, and manage your capital flow with absolute precision.</p>", unsafe_allow_html=True)
+        st.markdown("<p style='font-size: 1.1rem; color: #334155;'>ClearSpend is a personal finance app that helps you efficiently track daily expenses, manage your monthly budget, and visualize your spending habits.</p>", unsafe_allow_html=True)
     with col_right:
         with st.container():
             st.markdown("<h3 style='text-align: center; color: #0f172a;'>Portal Access</h3>", unsafe_allow_html=True)
